@@ -226,7 +226,7 @@ p, li, dd { text-wrap: pretty; }
 .modal { width: min(720px, calc(100% - 32px)); max-height: 86vh; padding: 0; border: 0; border-radius: var(--r); color: var(--text); }
 .modal::backdrop { background: rgba(15, 35, 41, .6); }
 .modal-inner { position: relative; padding: 44px 40px 32px; }
-.modal-close { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: var(--paper); border-radius: 50%; color: var(--ink); cursor: pointer; }
+.modal-close { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: var(--paper); border-radius: 3px 0 0 3px; border-radius: 50%; color: var(--ink); cursor: pointer; }
 .modal h2 { font-size: 1.6rem; padding-right: 48px; }
 
 .wa-float { position: fixed; right: 20px; bottom: 20px; z-index: 40; width: 56px; height: 56px; display: grid; place-items: center; border-radius: 50%; background: #1f7a4d; color: #fff; box-shadow: 0 6px 20px rgba(0, 0, 0, .18); }
@@ -280,10 +280,10 @@ p, li, dd { text-wrap: pretty; }
 }
 
 /* Telefon: ülke kodu seçici. Bayraklar intl-tel-input sprite'ı (assets/img/flags.png). */
-.tel { position: relative; display: flex; min-height: 50px; border: 1px solid var(--field); border-radius: var(--r-sm); background: var(--white); }
-.tel:focus-within { outline: 2px solid var(--mint-ink); border-color: var(--mint-ink); }
-.field .tel input[type="tel"] { flex: 1; min-width: 0; border: 0; border-radius: 0 var(--r-sm) var(--r-sm) 0; outline: 0; }
-.tel-cc { display: inline-flex; align-items: center; gap: 8px; padding: 0 12px 0 14px; border: 0; border-right: 1px solid var(--line); background: var(--paper); border-radius: var(--r-sm) 0 0 var(--r-sm); font: inherit; font-weight: 600; color: var(--ink); cursor: pointer; }
+.tel { position: relative; display: flex; min-height: 50px; padding: 1px; box-shadow: inset 0 0 0 1px var(--field); border-radius: var(--r-sm); }
+.tel:focus-within { outline: 2px solid var(--mint-ink); box-shadow: inset 0 0 0 1px var(--mint-ink); }
+.field .tel input[type="tel"] { flex: 1; min-width: 0; min-height: 48px; border: 0; border-radius: 0 3px 3px 0; outline: 0; }
+.tel-cc { display: inline-flex; align-items: center; gap: 8px; padding: 0 12px 0 14px; border: 0; background: var(--paper); border-radius: 3px 0 0 3px; font: inherit; font-weight: 600; color: var(--ink); cursor: pointer; }
 .tel-cc .icon { width: 16px; height: 16px; transition: transform .2s; }
 .tel-cc[aria-expanded="true"] .icon { transform: rotate(180deg); }
 .tel-panel { position: absolute; z-index: 20; top: calc(100% + 6px); left: -1px; width: min(360px, calc(100vw - 48px)); background: var(--white); border: 1px solid var(--line); border-radius: var(--r-sm); box-shadow: 0 16px 32px -12px rgba(15, 35, 41, .3); }
