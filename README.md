@@ -30,6 +30,7 @@ Logo işareti, üstten görünen diş arkı (14 diş) ve panoramik çekimin odak
 - Bildirim, Özelleştir'deki "Form bildirimlerinin gideceği e-posta" adresine gider (boşsa yönetici e-postası). Sunucudan e-posta gitmiyorsa SMTP eklentisi kurun.
 - Gizlilik beyanına uygun olarak 12 aydan eski talepler günlük görevle otomatik silinir.
 - Spam koruması: gizli alan, en kısa doldurma süresi, IP başına saatte 5 talep.
+- Telefon alanında bayraklı ülke kodu seçici vardır (edvido-global-fe'deki gibi). Varsayılan Belçika (+32); üstte BE, NL, FR, LU, DE, GB, altında tüm ülkeler alfabetik. Ülke adları ziyaretçinin dilinde (NL/FR) gösterilir; ad, ISO kodu veya alan koduyla (+90) aranabilir. Numara kayda uluslararası biçimde düşer (0470… → +32 470…). Alan kodları `rx/inc/dial-codes.php`, bayraklar `rx/assets/img/flags.png` (intl-tel-input sprite'ı).
 
 ## Metinler
 
@@ -49,6 +50,12 @@ Tüm metinler `rx/inc/strings-nl.php` ve `rx/inc/strings-fr.php` dosyalarındad�
 - [ ] Geri ödeme cümlesinin (OPG çoğu durumda kısmen, CBCT genelde geri ödenmez) güncel RIZIV/INAMI durumuna uygunluğu
 - [ ] Gizlilik beyanının (NL/FR) bir Belçika hukukçusuna kontrol ettirilmesi
 - [ ] Analytics/Pixel eklenecekse çerez onay bandı (tema şu an çerez kullanmıyor)
+
+## Logo ve marka dosyaları
+
+`brand/` klasöründe: `radix-logo-acik-zemin.png` ve `radix-logo-koyu-zemin.png` (şeffaf zeminli logo), `radix-mark.svg` ve `radix-mark-acik.svg` (yalnız işaret), `radix-icon.svg` ve `radix-icon-512.png` (favicon/uygulama/sosyal medya profil simgesi), `radix-share-nl.jpg` ve `radix-share-fr.jpg` (1200×630 paylaşım görseli).
+
+Tema favicon'u, apple-touch-icon'u ve og:image paylaşım görselini kendisi ekler. Playground test linkinde sekmede Playground'un kendi ikonu görünür (site bir çerçevenin içinde çalışır); kendi alan adında temanın ikonu görünür. Panelde Görünüm > Özelleştir > Site kimliği altından "Site simgesi" yüklenirse o kullanılır.
 
 ## Dosyalar
 

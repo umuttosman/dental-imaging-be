@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'RX_VER', '1.0.0' );
+define( 'RX_VER', '1.1.0' );
 
 require_once __DIR__ . '/inc/i18n.php';
 require_once __DIR__ . '/inc/customizer.php';
@@ -28,6 +28,16 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'rx', $uri . '/assets/css/main.css', array(), RX_VER );
 	wp_enqueue_script( 'rx', $uri . '/assets/js/main.js', array(), RX_VER, array( 'strategy' => 'defer', 'in_footer' => true ) );
 
+	// Telefon alanının ülke kodu seçicisi için veri (ülke adları tarayıcıda Intl.DisplayNames ile yerelleştirilir).
+	if ( rx_is_landing() ) {
+		wp_add_inline_script( 'rx', 'var rxTel=' . wp_json_encode( array(
+			'lang'      => rx_lang(),
+			'codes'     => rx_dial_codes(),
+			'preferred' => array( 'be', 'nl', 'fr', 'lu', 'de', 'gb' ),
+			'empty'     => rx_t( 'f_cc_empty' ),
+		) ) . ';', 'before' );
+	}
+
 	// Tek sayfa: blok kütüphanesi stilleri gereksiz.
 	if ( rx_is_landing() ) {
 		wp_dequeue_style( 'wp-block-library' );
@@ -46,6 +56,17 @@ add_action( 'wp_head', function () {
 		printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url( $base . $f . '.woff2' ) );
 	}
 }, 1 );
+
+/**
+ * Ülke telefon kodları: ISO kodu => alan kodu.
+ */
+function rx_dial_codes() {
+	static $codes = null;
+	if ( null === $codes ) {
+		$codes = require __DIR__ . '/inc/dial-codes.php';
+	}
+	return $codes;
+}
 
 /**
  * Ana sayfa (NL veya FR) görüntüleniyor mu?
@@ -127,6 +148,7 @@ function rx_icon( $name ) {
 		'globe'    => '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
 		'shield'   => '<path d="M12 3 4 6v6c0 4.4 3.4 8.3 8 9 4.6-.7 8-4.6 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
 		'check'    => '<path d="m5 12 4 4L19 6"/>',
+		'chevron'  => '<path d="m6 9 6 6 6-6"/>',
 		'arrow'    => '<path d="M5 12h14M13 6l6 6-6 6"/>',
 		'plus'     => '<path d="M12 5v14M5 12h14"/>',
 		'menu'     => '<path d="M4 7h16M4 12h16M4 17h16"/>',

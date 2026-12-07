@@ -51,6 +51,14 @@ function rx_handle_contact() {
 	$name      = sanitize_text_field( isset( $p['name'] ) ? $p['name'] : '' );
 	$email     = sanitize_email( isset( $p['email'] ) ? $p['email'] : '' );
 	$phone     = sanitize_text_field( isset( $p['phone'] ) ? $p['phone'] : '' );
+	// Ülke kodu seçildiyse numara uluslararası biçime çevrilir (+32 470 …). Zaten + veya 00 ile yazılmışsa olduğu gibi kalır.
+	$cc    = isset( $p['phone_cc'] ) ? strtolower( sanitize_key( $p['phone_cc'] ) ) : '';
+	$codes = rx_dial_codes();
+	if ( $phone && isset( $codes[ $cc ] ) && ! preg_match( '/^(\+|00)/', $phone ) ) {
+		$national = 'it' === $cc ? $phone : preg_replace( '/^0/', '', $phone ); // İtalya'da baştaki 0 numaranın parçasıdır.
+		$phone    = '+' . $codes[ $cc ] . ' ' . $national;
+	}
+
 	$exam      = sanitize_text_field( isset( $p['exam'] ) ? $p['exam'] : '' );
 	$referral  = sanitize_text_field( isset( $p['referral'] ) ? $p['referral'] : '' );
 	$dentist   = sanitize_text_field( isset( $p['dentist'] ) ? $p['dentist'] : '' );
