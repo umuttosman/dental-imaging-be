@@ -1,0 +1,10 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"landingPage": "/",
+	"preferredVersions": { "php": "8.2", "wp": "latest" },
+	"steps": [
+		{ "step": "installTheme", "themeData": { "resource": "git:directory", "url": "https://github.com/umuttosman/dental-imaging-be", "ref": "main", "refType": "branch", "path": "rx" }, "options": { "activate": true, "targetFolderName": "rx" } },
+		{ "step": "setSiteOptions", "options": { "blogname": "Radix Dental Imaging", "permalink_structure": "/%postname%/" } },
+		{ "step": "runPHP", "code": "<?php require '/wordpress/wp-load.php'; flush_rewrite_rules(); echo 'ok';" }
+	]
+}
